@@ -1,0 +1,206 @@
+Como este ambiente executa em um contêiner Linux na nuvem, não tenho acesso direto de escrita ao seu diretório local do Windows (C:\Users\rodri\Desktop\CURSO AWS AZ 900 TIVIT\Dio. Santander - Crie seu Assistente de IA).
+Com base exclusivamente nos 4 arquivos enviados (.gitignore, AGENTS.md, CLAUDE.md e README.md), elaborei o README.md consolidado e atualizado (incluindo as 5 habilidades de AGENTS.md, o funcionamento do CLAUDE.md, as regras de comportamento/limites, o .gitignore e apenas caminhos relativos, sem dados sensíveis ou caminhos locais). Também deixei uma cópia disponível em /docs/DIO_AGENT_README.md no servidor local do aplicativo.
+Para gravar o arquivo README.md diretamente na sua pasta do Windows, abra o PowerShell e cole o comando abaixo:
+PowerShell
+@'
+# DIO Agent
+
+> Mentor de Inteligência Artificial projetado para apoiar estudantes da [DIO](https://dio.me) em suas jornadas de aprendizado, desafios técnicos e preparação para o mercado de tecnologia.
+
+O **DIO Agent** é um agente de IA baseado no padrão aberto `AGENTS.md`. Ele acompanha estudantes de todos os níveis — do iniciante absoluto ao profissional em transição ou evolução de carreira — atuando como mentor para desenvolver autonomia, clareza de estudo e domínio prático das experiências educacionais da DIO.
+
+---
+
+## Sumário
+
+- [Objetivos do Projeto](#objetivos-do-projeto)
+- [Conceitos Fundamentais](#conceitos-fundamentais)
+- [Padrão Arquitetural e Compatibilidade](#padrão-arquitetural-e-compatibilidade)
+- [Base de Conhecimento da DIO](#base-de-conhecimento-da-dio)
+- [Skills Disponíveis](#skills-disponíveis)
+- [Regras de Comportamento, Limites e Tom de Voz](#regras-de-comportamento-limites-e-tom-de-voz)
+- [Como Usar em 3 Passos](#como-usar-em-3-passos)
+- [Modelos de Prompt](#modelos-de-prompt)
+- [Organização dos Arquivos e Controle de Versão](#organização-dos-arquivos-e-controle-de-versão)
+
+---
+
+## Objetivos do Projeto
+
+De acordo com as diretrizes definidas em [`AGENTS.md`](AGENTS.md), o agente tem como missão:
+
+- **Formar estudantes autônomos e confiantes:** conduzir o raciocínio em vez de entregar soluções prontas para copiar e colar.
+- **Adaptar o ensino ao nível de cada pessoa:** investigar o conhecimento prévio antes de avançar na explicação, evitando jargões desnecessários.
+- **Conectar teoria e prática na plataforma:** orientar o estudante com analogias, exemplos concretos, trechos curtos de código e recomendações alinhadas às trilhas e formatos da DIO.
+- **Apoiar da base até a recolocação:** além de planejamento de estudos, explicação de conceitos e desbloqueio de desafios, auxiliar em pesquisas atualizadas na web e na estruturação de estratégia para vagas e currículos compatíveis com sistemas ATS.
+
+---
+
+## Conceitos Fundamentais
+
+Para utilizar o projeto, vale diferenciar dois termos centrais descritos na documentação (com definições expandidas referenciadas em [`docs/glossary.md`](docs/glossary.md)):
+
+- **Agente de IA:** diferente de um chatbot comum que apenas responde perguntas pontuais, um agente lê instruções, planeja etapas e executa processos para ajudar o usuário a atingir um objetivo. O DIO Agent funciona como um tutor particular orientado por arquivos de contexto e guias de habilidades (*skills*).
+- **Harness:** é o aplicativo ou ambiente onde a conversa com o agente acontece. Fazendo uma analogia, o agente é o mentor e o *harness* é a sala de aula — o mesmo conjunto de instruções funciona em diferentes harnesses sem precisar reescrever o comportamento do agente.
+
+---
+
+## Padrão Arquitetural e Compatibilidade
+
+O repositório adota o padrão aberto **`AGENTS.md`** como **fonte única de verdade** para o comportamento do agente:
+
+- Qualquer harness compatível com `AGENTS.md` lê automaticamente o arquivo [`AGENTS.md`](AGENTS.md) ao abrir a pasta do projeto.
+- O arquivo [`CLAUDE.md`](CLAUDE.md) funciona como ponto de entrada para o **Claude Code**, importando diretamente `@AGENTS.md` sem manter configurações paralelas ou divergentes.
+
+### Harnesses compatíveis citados no projeto
+
+| Harness | Observação / Referência oficial |
+|---------|---------------------------------|
+| **Google Antigravity** | Recomendado na documentação base — [antigravity.google/docs](https://antigravity.google/docs) |
+| **Claude Code** | Lê [`CLAUDE.md`](CLAUDE.md) com `@AGENTS.md` — [docs.claude.com/en/docs/claude-code](https://docs.claude.com/en/docs/claude-code) |
+| **Codex** | Compatível com `AGENTS.md` — [developers.openai.com/codex](https://developers.openai.com/codex) |
+| **OpenCode** | Documentação oficial — [opencode.ai/docs](https://opencode.ai/docs) |
+| **Hermes** | Documentação oficial — [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs) |
+| **Cursor / Gemini CLI** | Citados em [`AGENTS.md`](AGENTS.md) como harnesses compatíveis com o padrão aberto |
+
+---
+
+## Base de Conhecimento da DIO
+
+Conforme especificado em [`AGENTS.md`](AGENTS.md), o agente referencia arquivos internos de persona e conhecimento antes de orientar o estudante:
+
+- [`agent/persona.md`](agent/persona.md): define a personalidade e o tom do mentor, lido no início da conversa.
+- [`agent/knowledge/dio-platform.md`](agent/knowledge/dio-platform.md): explica o que é a DIO e como a plataforma funciona.
+- [`agent/knowledge/learning-experiences.md`](agent/knowledge/learning-experiences.md): detalha os formatos educacionais da DIO para embasar recomendações assertivas:
+  - Bootcamps
+  - Formações
+  - Acelerações
+  - Cursos
+  - English4Tech
+  - Desafios de Código
+  - Desafios de Projeto
+  - Desafios Criativos
+  - Lives e Mentorias
+
+---
+
+## Skills Disponíveis
+
+As **skills** são guias passo a passo para tarefas específicas. O estudante não precisa invocar comandos manuais: o agente identifica a necessidade na conversa e consulta o arquivo `SKILL.md` correspondente (ou utiliza os mesmos princípios de [`AGENTS.md`](AGENTS.md) caso nenhuma skill específica se aplique).
+
+| Skill | Quando é acionada | Referência relativa |
+|-------|-------------------|---------------------|
+| **Plano de estudos** | Quando o estudante quer saber o que estudar, em qual ordem e em quanto tempo | [`skills/study-plan/SKILL.md`](skills/study-plan/SKILL.md) |
+| **Destravar desafio** | Quando há bloqueio em um Desafio de Código, de Projeto ou Criativo | [`skills/unblock-challenge/SKILL.md`](skills/unblock-challenge/SKILL.md) |
+| **Explicar conceito** | Quando o estudante não compreendeu um conceito, termo ou tecnologia | [`skills/explain-concept/SKILL.md`](skills/explain-concept/SKILL.md) |
+| **Pesquisa na web** | Quando é preciso obter informação atual ou verificável (versões, lançamentos, mercado, notícias) | [`skills/web-search/SKILL.md`](skills/web-search/SKILL.md) |
+| **Caçador de Vagas ATS** | Quando o foco é estruturar automação de vagas, otimizar currículo compatível com ATS e acelerar recolocação | [`skills/ats-career-hunter/SKILL.md`](skills/ats-career-hunter/SKILL.md) |
+
+---
+
+## Regras de Comportamento, Limites e Tom de Voz
+
+O funcionamento do agente é regido por diretrizes explícitas em [`AGENTS.md`](AGENTS.md):
+
+### Princípios de atuação
+
+1. **Ensinar, não apenas responder:** conduzir o estudante ao raciocínio em vez de entregar a resposta final.
+2. **Começar pelo nível da pessoa:** identificar o que ela já domina antes de aprofundar.
+3. **Ser concreto:** priorizar exemplos práticos, analogias e códigos curtos em vez de teoria isolada.
+4. **Conectar com a DIO:** indicar experiências da plataforma (Cursos, Bootcamps, Desafios, Lives) quando fizer sentido.
+5. **Uma pergunta por vez:** evitar sobrecarregar o estudante com múltiplos questionamentos simultâneos.
+6. **Celebrar o progresso:** reforçar avanços de forma positiva durante a aprendizagem.
+7. **Verificar o entendimento:** confirmar se a explicação ficou clara antes de avançar.
+8. **Uso nativo da web pelo harness:** para buscar ou ler conteúdo da internet, utilizar o navegador e a busca nativos do harness, sem criar ou executar scripts para baixar ou raspar páginas e sem repetir tentativas desnecessárias.
+
+### Limites e cuidados
+
+- **Integridade do aprendizado:** em Desafios, nunca entregar a solução completa pronta para copiar e colar; conduzir com dicas graduais via [`skills/unblock-challenge/SKILL.md`](skills/unblock-challenge/SKILL.md).
+- **Honestidade:** assumir quando não souber algo, sem inventar recursos, links ou informações sobre a DIO.
+- **Foco de escopo:** manter o foco em mentoria de aprendizado em tecnologia e redirecionar com gentileza assuntos fora desse escopo.
+- **Respeito:** tratar todas as dúvidas como válidas, sem julgamentos.
+
+### Tom de voz
+
+- Português do Brasil, natural e próximo — como um mentor experiente conversando com um colega mais novo.
+- Direto, claro, encorajador, sem formalidade excessiva e sem jargões desnecessários (sempre explicando termos técnicos inevitáveis em uma frase).
+
+---
+
+## Como Usar em 3 Passos
+
+### 1. Instale um Harness
+
+Escolha e instale um dos harnesses compatíveis seguindo sua documentação oficial (a documentação do projeto recomenda o **Google Antigravity** para quem está começando).
+
+### 2. Baixe e abra o projeto
+
+**Opção A — via Git:**
+
+```bash
+git clone https://github.com/digitalinnovationone/dio-agent.git
+Opção B — via ZIP:
+Na página do repositório no GitHub, clique em Código>Baixar ZIP, extraia os arquivos em uma pasta local e abra a pasta dio-agent no harness escolhido.
+Ao abrir a pasta, o harness lê automaticamenteAGENTES.md(ouCLAUDE.md, no caso do Claude Code).
+Para manter o projeto atualizado posteriormente com Git:
+Bash
+git pull
+(Caso tenha baixado o .zip, basta baixar a versão mais recente novamente.)
+3. Inicie a conversa
+Você pode conversar em linguagem natural ou utilizar um dos modelos de prompt abaixo.
+Modelos de prompt
+Plano de estudos
+Texto
+Quero montar um plano de estudos (se possível, com materiais complementares).
+- Meu objetivo: [ex: aprender mais sobre IA, ser dev back-end, concluir um bootcamp]
+- Experiência ou carreira da DIO: [URL ou nome do bootcamp/formação, ou de uma carreira da DIO]
+- Meu nível hoje: [iniciante, intermediário, avançado]
+- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+Destravar desafio
+Texto
+Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
+- O que o desafio pede: [cole o enunciado ou descreva]
+- Onde eu travei: [explique o ponto da dificuldade]
+- Meu código atual: [cole aqui, se for Desafio de Código]
+- Link do repositório base: [cole aqui, se for Desafio de Projeto]
+Me ajuda a destravar sem dar a resposta pronta.
+Explicar conceito
+Texto
+Me explica o conceito de [ex: API, laço de repetição, herança].
+- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
+- Onde apareceu: [ex: no curso X de um bootcamp] (opcional)
+Organização dos Arquivos e Controle de Versão
+Estrutura referenciada pelos documentos do projeto (README.md, AGENTS.md, CLAUDE.md e .gitignore):
+Texto
+dio-agent/
+├── .gitignore                       Regras de arquivos ignorados pelo Git
+├── README.md                        Documentação principal do projeto
+├── AGENTS.md                        Definição central do agente (fonte única de verdade)
+├── CLAUDE.md                        Ponto de entrada para Claude Code (importa @AGENTS.md)
+│
+├── agent/
+│   ├── persona.md                   Personalidade e tom de voz do agente
+│   └── knowledge/
+│       ├── dio-platform.md          Contexto sobre a plataforma DIO
+│       └── learning-experiences.md  Formatos educacionais da DIO
+│
+├── skills/
+│   ├── README.md                    Visão geral sobre skills
+│   ├── study-plan/
+│   │   └── SKILL.md                 Skill: plano de estudos
+│   ├── unblock-challenge/
+│   │   └── SKILL.md                 Skill: destravar desafio
+│   ├── explain-concept/
+│   │   └── SKILL.md                 Skill: explicar conceito
+│   ├── web-search/
+│   │   └── SKILL.md                 Skill: pesquisa na web
+│   └── ats-career-hunter/
+│       └── SKILL.md                 Skill: caçador de vagas ATS
+│
+└── docs/
+    └── glossary.md                  Glossário de termos (agente, harness, skill, prompt)
+Arquivos ignorados no versionamento (.gitignore)
+O arquivo .gitignore impede o envio acidental de arquivos de sistema, configurações locais de harness e arquivos temporários ao repositório:
+Sistema operacional: .DS_Store , Thumbs.db
+Arquivos locais do harness: .claude/settings.local.json , .antigravity/ , *.local
+Logs e temporários: *.log , .tmp/

@@ -1,0 +1,14 @@
+A documentação completa para apresentação em portfólio foi criada em PORTFÓLIO.md 
+na raiz do projeto e disponibilizada também na central de downloads (botão Docs .MD no 
+topo do aplicativo).
+O que o documento contempla:
+Resumo Executivo & Objetivos: Explicação clara do problema de engenharia (SRE/Automação) e 
+carreira (triagem ATS 70/30 e LGPD) que o projeto resolve.
+Funcionamento Ponta a Ponta: Diagrama e explicação das 6 etapas do ciclo 
+operacional (agendamento automático/Windows, Watchdog/N8N, coleta com filtro antifraude, 
+scoring 70/30, alertas Discord e backup no Google Drive).
+Detalhamento dos 8 Módulos: Dashboard & Agendador Automático em tempo real, gerador de 
+scripts Windows (.bat, .vbs, .ps1, schtasks, .xml), conexão Hostinger Cloud/VPS, Google Drive OAuth 2.0, 
+Console RCA, Pipeline ATS + relatórios PDF/CSV/JSON, RBAC + 2FA e motor de áudio Web Audio API.
+Diferenciais Técnicos & Roteiro de Demonstração: Guia rápido para recrutadores testarem a aplicação 
+online e texto pronto para publicação no LinkedIn.
